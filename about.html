@@ -1,12 +1,20 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <title>Sajini Tharushika — About</title>
+
+  <meta
+    name="description"
+    content="Sajini Tharushika, Information Technology undergraduate at the University of Moratuwa, interested in Software Engineering, DevOps, Data Engineering, and AI/ML."
+  />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
@@ -35,7 +43,8 @@
 
     body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: linear-gradient(180deg,#110f13,#0b090d);
       color: var(--fg);
       overflow-x: hidden;
@@ -46,13 +55,26 @@
       text-decoration: none;
     }
 
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 4px;
+    }
+
     .container {
       max-width: 1120px;
       margin: auto;
       padding: 0 22px;
     }
 
-    /* Header */
+    /* =========================================
+       HEADER
+    ========================================= */
 
     header {
       position: sticky;
@@ -81,10 +103,19 @@
     .logo {
       width: 38px;
       height: 38px;
+      flex-shrink: 0;
       border-radius: 14px;
       background:
-        radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),transparent 55%),
-        linear-gradient(135deg,var(--accent),var(--accent2));
+        radial-gradient(
+          circle at 30% 30%,
+          rgba(255,255,255,.22),
+          transparent 55%
+        ),
+        linear-gradient(
+          135deg,
+          var(--accent),
+          var(--accent2)
+        );
       box-shadow: 0 0 28px rgba(153,122,141,.14);
     }
 
@@ -111,11 +142,14 @@
       background: rgba(255,255,255,.06);
     }
 
-    /* Mobile menu */
+    /* =========================================
+       MOBILE MENU
+    ========================================= */
 
     .menuBtn {
       height: 44px;
       width: 44px;
+      flex-shrink: 0;
       border-radius: 14px;
       border: 1px solid rgba(255,255,255,.14);
       background: rgba(255,255,255,.06);
@@ -165,19 +199,22 @@
       width: min(360px,calc(100vw - 28px));
       border-radius: 20px;
       border: 1px solid rgba(255,255,255,.12);
-      background: rgba(17,15,19,.88);
+      background: rgba(17,15,19,.96);
       box-shadow: 0 24px 100px rgba(0,0,0,.55);
       z-index: 70;
       transform: translateY(-8px) scale(.98);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
       transition:
         opacity .25s var(--ease),
-        transform .25s var(--ease);
+        transform .25s var(--ease),
+        visibility .25s;
     }
 
     .drawer.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
       transform: translateY(0) scale(1);
     }
@@ -266,7 +303,9 @@
       border-radius: 999px;
     }
 
-    /* About page */
+    /* =========================================
+       ABOUT PAGE
+    ========================================= */
 
     .page {
       padding: 42px 0 80px;
@@ -279,10 +318,25 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(900px 520px at 18% 10%,rgba(153,122,141,.10),transparent 62%),
-        radial-gradient(980px 600px at 86% 18%,rgba(196,146,167,.10),transparent 65%),
-        linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+        radial-gradient(
+          900px 520px at 18% 10%,
+          rgba(153,122,141,.10),
+          transparent 62%
+        ),
+        radial-gradient(
+          980px 600px at 86% 18%,
+          rgba(196,146,167,.10),
+          transparent 65%
+        ),
+        linear-gradient(
+          rgba(255,255,255,.06) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,.06) 1px,
+          transparent 1px
+        );
       background-size: auto,auto,64px 64px,64px 64px;
       opacity: .36;
       mask-image: radial-gradient(
@@ -297,7 +351,7 @@
     .topGrid {
       position: relative;
       display: grid;
-      grid-template-columns: 1.12fr .88fr;
+      grid-template-columns: 1.3fr .7fr;
       gap: 20px;
       align-items: start;
     }
@@ -310,6 +364,7 @@
       padding: 26px;
       box-shadow: var(--shadow);
       overflow: hidden;
+      min-width: 0;
     }
 
     .card::before {
@@ -317,8 +372,16 @@
       position: absolute;
       inset: -35%;
       background:
-        radial-gradient(640px circle at 25% 20%,rgba(153,122,141,.10),transparent 60%),
-        radial-gradient(760px circle at 85% 70%,rgba(196,146,167,.09),transparent 62%);
+        radial-gradient(
+          640px circle at 25% 20%,
+          rgba(153,122,141,.10),
+          transparent 60%
+        ),
+        radial-gradient(
+          760px circle at 85% 70%,
+          rgba(196,146,167,.09),
+          transparent 62%
+        );
       opacity: .9;
       pointer-events: none;
     }
@@ -328,37 +391,76 @@
     }
 
     h1 {
-      margin: 0 0 14px;
+      margin: 0 0 18px;
       font-size: clamp(34px,4.8vw,54px);
       letter-spacing: -.03em;
       line-height: 1.08;
     }
 
     .grad {
-      background: linear-gradient(90deg,var(--accent),var(--accent2));
+      background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent2)
+      );
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: var(--accent2);
+      background: rgba(153,122,141,.10);
+      border: 1px solid rgba(196,146,167,.20);
+      border-radius: 999px;
+    }
+
+    .statusDot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 12px rgba(196,146,167,.5);
+    }
+
     .lead {
-      margin: 0;
+      margin: 0 0 16px;
       color: var(--muted);
-      line-height: 1.9;
-      font-size: 15px;
+      line-height: 1.85;
+      font-size: 14px;
       max-width: 75ch;
     }
 
-    .lead strong {
-      color: rgba(255,255,255,.90);
+    .lead:last-of-type {
+      margin-bottom: 0;
     }
 
-    /* Focus cards */
+    .lead strong {
+      color: rgba(255,255,255,.92);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       AREAS OF INTEREST
+    ========================================= */
+
+    .sectionHeading {
+      margin: 28px 0 14px;
+      font-size: 18px;
+      letter-spacing: -.02em;
+    }
 
     .section {
-      margin-top: 22px;
       display: grid;
-      grid-template-columns: repeat(3,1fr);
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 12px;
     }
 
@@ -366,7 +468,7 @@
       background: rgba(255,255,255,.05);
       border: 1px solid rgba(255,255,255,.12);
       border-radius: 18px;
-      padding: 16px;
+      padding: 18px;
       transition:
         transform .22s var(--ease),
         background .22s var(--ease),
@@ -376,22 +478,44 @@
     .mini:hover {
       transform: translateY(-3px);
       background: rgba(255,255,255,.07);
-      border-color: rgba(153,122,141,.22);
+      border-color: rgba(153,122,141,.30);
+    }
+
+    .miniIcon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      margin-bottom: 12px;
+      color: var(--accent2);
+      background: rgba(153,122,141,.12);
+      border: 1px solid rgba(196,146,167,.18);
+    }
+
+    .miniIcon svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 1.7;
     }
 
     .mini h3 {
-      margin: 0 0 7px;
-      font-size: 13px;
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .mini p {
       margin: 0;
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
+      font-size: 12.5px;
+      line-height: 1.75;
     }
 
-    /* Leadership and volunteer experience */
+    /* =========================================
+       LEADERSHIP & VOLUNTEER EXPERIENCE
+    ========================================= */
 
     .divider {
       height: 1px;
@@ -415,37 +539,63 @@
     }
 
     .tag {
-      font-size: 12px;
-      padding: 8px 12px;
+      font-size: 11px;
+      padding: 7px 10px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,.14);
       background: rgba(255,255,255,.05);
       color: rgba(255,255,255,.78);
     }
 
-    ul {
-      margin: 16px 0 0;
-      padding-left: 19px;
-      color: rgba(255,255,255,.76);
-      line-height: 1.9;
-      font-size: 14px;
+    .experienceList {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
     }
 
-    li {
-      margin: 8px 0;
+    .experienceList li {
+      padding: 15px 16px;
+      border-left: 2px solid rgba(196,146,167,.48);
+      border-radius: 0 12px 12px 0;
+      background: rgba(255,255,255,.025);
     }
 
-    li strong {
-      color: rgba(255,255,255,.90);
+    .experienceList strong {
+      display: block;
+      color: rgba(255,255,255,.92);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 3px;
     }
 
-    /* Sidebar */
+    .organization {
+      display: block;
+      color: var(--accent2);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .experienceList p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    /* =========================================
+       SIDEBAR
+    ========================================= */
 
     .side {
       position: relative;
       display: grid;
-      gap: 14px;
+      gap: 16px;
       align-content: start;
+      min-width: 0;
     }
 
     .photo {
@@ -453,7 +603,7 @@
       background: rgba(0,0,0,.22);
       border: 1px solid rgba(255,255,255,.12);
       border-radius: 22px;
-      padding: 16px 14px 14px;
+      padding: 20px 16px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
@@ -463,8 +613,16 @@
       position: absolute;
       inset: -40%;
       background:
-        radial-gradient(620px circle at 30% 20%,rgba(153,122,141,.10),transparent 60%),
-        radial-gradient(760px circle at 80% 70%,rgba(196,146,167,.08),transparent 62%);
+        radial-gradient(
+          620px circle at 30% 20%,
+          rgba(153,122,141,.10),
+          transparent 60%
+        ),
+        radial-gradient(
+          760px circle at 80% 70%,
+          rgba(196,146,167,.08),
+          transparent 62%
+        );
       opacity: .95;
       pointer-events: none;
     }
@@ -476,34 +634,82 @@
     .avatar {
       width: 220px;
       height: 220px;
+      max-width: 100%;
       object-fit: cover;
       border-radius: 50%;
       display: block;
-      margin: 14px auto 12px;
+      margin: 14px auto 16px;
       border: 3px solid rgba(255,255,255,.18);
       box-shadow: 0 0 44px rgba(153,122,141,.18);
     }
 
+    .photoName {
+      margin: 0 0 6px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.025em;
+    }
+
     .cap {
-      margin-top: 10px;
       text-align: center;
       color: rgba(255,255,255,.70);
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 12.5px;
+      line-height: 1.8;
     }
+
+    .socialLinks {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .socialLinks a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      transition:
+        transform .2s var(--ease),
+        background .2s var(--ease),
+        border-color .2s var(--ease);
+    }
+
+    .socialLinks a:hover {
+      transform: translateY(-2px);
+      background: rgba(153,122,141,.12);
+      border-color: rgba(196,146,167,.30);
+    }
+
+    .socialLinks svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* =========================================
+       QUICK FACTS
+    ========================================= */
 
     .facts {
       background: rgba(0,0,0,.22);
       border: 1px solid rgba(255,255,255,.12);
       border-radius: 22px;
-      padding: 16px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
 
     .factsTitle {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-size: 12px;
-      letter-spacing: .18em;
+      font-weight: 600;
+      letter-spacing: .15em;
       text-transform: uppercase;
       color: rgba(255,255,255,.70);
     }
@@ -511,35 +717,167 @@
     .factGrid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .fact {
-      border-radius: 16px;
+      border-radius: 14px;
       border: 1px solid rgba(255,255,255,.10);
       background: rgba(255,255,255,.04);
       padding: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .fact strong {
-      font-size: 13px;
+      font-size: 12px;
+      flex-shrink: 0;
     }
 
     .fact span {
       font-size: 12px;
-      color: rgba(255,255,255,.70);
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(0,0,0,.20);
-      padding: 6px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      color: rgba(255,255,255,.72);
+      text-align: right;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
     }
 
-    /* Footer */
+    /* =========================================
+       TECHNICAL FOCUS
+    ========================================= */
+
+    .focusPanel {
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .focusGroup {
+      margin-bottom: 17px;
+    }
+
+    .focusGroup:last-child {
+      margin-bottom: 0;
+    }
+
+    .focusGroup h3 {
+      margin: 0 0 9px;
+      font-size: 12px;
+      color: rgba(255,255,255,.86);
+      font-weight: 600;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(153,122,141,.08);
+      border: 1px solid rgba(196,146,167,.16);
+      color: rgba(255,255,255,.75);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .skillsLink {
+      display: inline-block;
+      margin-top: 17px;
+      color: var(--accent2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .skillsLink:hover {
+      color: white;
+    }
+
+    /* =========================================
+       CALL TO ACTION
+    ========================================= */
+
+    .cta {
+      margin-top: 26px;
+      padding: 20px;
+      border: 1px solid rgba(196,146,167,.20);
+      border-radius: 18px;
+      background: linear-gradient(
+        135deg,
+        rgba(153,122,141,.11),
+        rgba(196,146,167,.04)
+      );
+    }
+
+    .cta h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      letter-spacing: -.02em;
+    }
+
+    .cta p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .ctaActions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .primaryBtn,
+    .secondaryBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 11px;
+      transition:
+        transform .2s var(--ease),
+        background .2s var(--ease);
+    }
+
+    .primaryBtn {
+      background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent2)
+      );
+      color: #110f13;
+    }
+
+    .secondaryBtn {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.15);
+      color: var(--fg);
+    }
+
+    .primaryBtn:hover,
+    .secondaryBtn:hover {
+      transform: translateY(-2px);
+    }
+
+    .secondaryBtn:hover {
+      background: rgba(255,255,255,.08);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
 
     footer {
       border-top: 1px solid rgba(255,255,255,.08);
@@ -577,9 +915,12 @@
       border-bottom-color: rgba(153,122,141,.45);
     }
 
-    /* Responsive layout */
+    /* =========================================
+       RESPONSIVE LAYOUT
+    ========================================= */
 
     @media (max-width: 980px) {
+
       nav {
         display: none;
       }
@@ -601,7 +942,8 @@
         grid-template-areas:
           "photo"
           "card"
-          "facts";
+          "facts"
+          "focus";
         gap: 14px;
       }
 
@@ -611,37 +953,37 @@
 
       .photo {
         grid-area: photo;
-        margin-bottom: 2px;
       }
 
       .card {
         grid-area: card;
-        padding: 20px;
+        padding: 22px;
       }
 
       .facts {
         grid-area: facts;
       }
 
-      .section {
-        grid-template-columns: 1fr;
+      .focusPanel {
+        grid-area: focus;
       }
 
       .avatar {
         width: 190px;
         height: 190px;
       }
-
-      .lead {
-        font-size: 14px;
-      }
-
-      ul {
-        font-size: 13.5px;
-      }
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 560px) {
+
+      .section {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
       h1 {
         font-size: clamp(30px,10.5vw,42px);
         line-height: 1.1;
@@ -652,29 +994,61 @@
         height: 170px;
       }
 
+      .mini {
+        padding: 16px;
+      }
+
       .fact {
         padding: 11px;
       }
 
-      .fact span {
-        white-space: normal;
-        text-align: right;
+      .experienceList li {
+        padding: 12px 13px;
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .ctaActions a {
+        flex: 1;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 
 <body>
+
+  <!-- =========================================
+       HEADER
+  ========================================== -->
+
   <header>
     <div class="container nav">
-      <div class="brand">
-        <div class="logo"></div>
-        Sajini Tharushika
-      </div>
 
-      <nav>
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        Sajini Tharushika
+      </a>
+
+      <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="about.html" class="active">About</a>
+        <a href="about.html" class="active" aria-current="page">About</a>
         <a href="skills.html">Skills</a>
         <a href="projects.html">Projects</a>
         <a href="contact.html">Contact</a>
@@ -688,176 +1062,552 @@
         aria-controls="drawer"
         aria-expanded="false"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
           <path d="M4 7h16M4 12h16M4 17h16"></path>
         </svg>
       </button>
-    </div>
 
-    <div class="drawerBack" id="drawerBack" aria-hidden="true"></div>
-
-    <div class="drawer" id="drawer" role="dialog"
-      aria-modal="true" aria-label="Mobile navigation">
-      <div class="drawerHeader">
-        <div class="drawerTitle">Navigation</div>
-
-        <button class="closeBtn" id="closeBtn" type="button" aria-label="Close menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round">
-            <path d="M18 6L6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="drawerNav">
-        <a href="index.html" data-nav="index">
-          <span>Home</span>
-          <small>Start</small>
-        </a>
-        <a class="active" href="about.html" data-nav="about">
-          <span>About</span>
-          <small>Me</small>
-        </a>
-        <a href="skills.html" data-nav="skills">
-          <span>Skills</span>
-          <small>Stack</small>
-        </a>
-        <a href="projects.html" data-nav="projects">
-          <span>Projects</span>
-          <small>Work</small>
-        </a>
-        <a href="contact.html" data-nav="contact">
-          <span>Contact</span>
-          <small>Reach</small>
-        </a>
-      </div>
     </div>
   </header>
 
+  <!-- =========================================
+       MOBILE NAVIGATION
+  ========================================== -->
+
+  <div
+    class="drawerBack"
+    id="drawerBack"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="drawer"
+    id="drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    inert
+  >
+
+    <div class="drawerHeader">
+
+      <div class="drawerTitle">Navigation</div>
+
+      <button
+        class="closeBtn"
+        id="closeBtn"
+        type="button"
+        aria-label="Close menu"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+    </div>
+
+    <div class="drawerNav">
+
+      <a href="index.html" data-nav="index">
+        <span>Home</span>
+        <small>Start</small>
+      </a>
+
+      <a
+        href="about.html"
+        class="active"
+        data-nav="about"
+        aria-current="page"
+      >
+        <span>About</span>
+        <small>Me</small>
+      </a>
+
+      <a href="skills.html" data-nav="skills">
+        <span>Skills</span>
+        <small>Stack</small>
+      </a>
+
+      <a href="projects.html" data-nav="projects">
+        <span>Projects</span>
+        <small>Work</small>
+      </a>
+
+      <a href="contact.html" data-nav="contact">
+        <span>Contact</span>
+        <small>Reach</small>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================
+       MAIN CONTENT
+  ========================================== -->
+
   <main class="page">
+
     <div class="bg" aria-hidden="true"></div>
 
     <div class="container topGrid">
-      <div class="card">
+
+      <!-- =====================================
+           PROFESSIONAL INTRODUCTION
+      ====================================== -->
+
+      <article class="card">
+
+        <div class="eyebrow">
+          <span class="statusDot" aria-hidden="true"></span>
+          Open to Internship Opportunities
+        </div>
+
         <h1>About <span class="grad">Me</span></h1>
 
         <p class="lead">
-          I am an <strong>Information Technology undergraduate</strong>
-          at the University of Moratuwa interested in software engineering,
-          DevOps, and AI/ML. My projects span full-stack web development,
-          distributed backend systems, and AI integration.
-
-          <br><br>
-
-          I have worked with Docker, Kubernetes, GitHub Actions,
-          Prometheus, and Grafana in my projects. I am interested in how
-          deployment automation and monitoring help teams deliver and
-          maintain reliable software.
+          I am a third-year
+          <strong>Information Technology undergraduate</strong>
+          at the University of Moratuwa, Sri Lanka, with a strong
+          interest in <strong>Software Engineering, DevOps,
+          Data Engineering, and AI/ML.</strong>
+          I enjoy building practical software solutions and
+          understanding how applications are developed,
+          integrated, deployed, and maintained.
         </p>
 
+        <p class="lead">
+          My project experience spans distributed backend systems,
+          full-stack applications, API integration, and automated
+          data pipelines. I have worked with
+          <strong>Java, Python, Go, Spring Boot, FastAPI,
+          React, and PostgreSQL</strong> to develop applications
+          that address real-world requirements.
+        </p>
+
+        <p class="lead">
+          I have also gained hands-on project experience in
+          containerization, CI/CD, automated testing, and
+          observability using Docker, Kubernetes, GitHub Actions,
+          Prometheus, and Grafana. My data engineering experience
+          includes ETL workflows, data warehousing, transformation,
+          and data-quality validation using Apache Airflow,
+          PySpark, dbt, and PostgreSQL.
+        </p>
+
+        <p class="lead">
+          I am interested in opportunities where I can contribute
+          to engineering teams, strengthen my technical knowledge,
+          and help develop reliable, maintainable, and scalable
+          software and data solutions.
+        </p>
+
+        <!-- ===================================
+             AREAS OF INTEREST
+        ==================================== -->
+
+        <h2 class="sectionHeading">Areas of Interest</h2>
+
         <div class="section">
+
+          <!-- Software Engineering -->
+
           <div class="mini">
+
+            <div class="miniIcon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m8 6-6 6 6 6"></path>
+                <path d="m16 6 6 6-6 6"></path>
+                <path d="m14 4-4 16"></path>
+              </svg>
+            </div>
+
             <h3>Software Engineering</h3>
+
             <p>
-              I enjoy building maintainable full-stack applications,
-              from user interfaces to backend services, APIs, and databases.
+              Backend development, full-stack applications,
+              REST APIs, distributed systems, database integration,
+              authentication, and automated software testing.
             </p>
+
           </div>
 
-          <div class="mini">
-            <h3>DevOps</h3>
-            <p>
-              Interested in containerization, CI/CD, and observability,
-              with project experience using Docker, Kubernetes, GitHub
-              Actions, Prometheus, and Grafana.
-            </p>
-          </div>
+          <!-- DevOps -->
 
           <div class="mini">
+
+            <div class="miniIcon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 18H6a5 5 0 0 1-.8-9.9A7 7 0 0 1 19 10a4 4 0 0 1-1 8"></path>
+                <path d="m9 16 3-3 3 3"></path>
+                <path d="M12 13v8"></path>
+              </svg>
+            </div>
+
+            <h3>DevOps &amp; Cloud</h3>
+
+            <p>
+              Containerization, Kubernetes, CI/CD pipelines,
+              infrastructure automation, container security,
+              application monitoring, and cloud fundamentals.
+            </p>
+
+          </div>
+
+          <!-- Data Engineering -->
+
+          <div class="mini">
+
+            <div class="miniIcon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                <path d="M3 12a9 3 0 0 0 18 0"></path>
+              </svg>
+            </div>
+
+            <h3>Data Engineering</h3>
+
+            <p>
+              Python and SQL, ETL/ELT pipelines, Apache Airflow,
+              PySpark, dbt, data warehousing, incremental processing,
+              data quality, and enterprise analytics.
+            </p>
+
+          </div>
+
+          <!-- AI & Machine Learning -->
+
+          <div class="mini">
+
+            <div class="miniIcon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="5" y="5" width="14" height="14" rx="3"></rect>
+                <path d="M9 1v4M15 1v4M9 19v4M15 19v4"></path>
+                <path d="M1 9h4M1 15h4M19 9h4M19 15h4"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+
             <h3>AI &amp; Machine Learning</h3>
+
             <p>
-              Exploring AI/ML concepts and how intelligent features can
-              make practical software applications more useful.
+              AI-powered application features, LLM API integration,
+              conversation summarization, structured information
+              extraction, and foundational machine learning concepts.
             </p>
+
           </div>
+
         </div>
+
+        <!-- ===================================
+             LEADERSHIP
+        ==================================== -->
 
         <div class="divider" aria-hidden="true"></div>
 
         <div class="titleRow">
+
           <h2>Leadership &amp; Volunteer Experience</h2>
-          <span class="tag">Leadership • Editorial • Technology</span>
+
+          <span class="tag">
+            Leadership · Editorial · Technology
+          </span>
+
         </div>
 
-        <ul>
+        <ul class="experienceList">
+
           <li>
-            <strong>Secretary — IEEE Computer Society Student Branch</strong>
-            <br>
-            Managed meeting documentation, maintained organizational records, and coordinated official communications to support student branch activities and events.
-          </li>
-          
-          <li>
-            <strong>Editorial Head — IEEE Computer Society Student Branch</strong>
-            <br>
-            Led editorial activities and contributed to content planning
-            and communication for student branch initiatives.
+
+            <strong>Secretary</strong>
+
+            <span class="organization">
+              IEEE Computer Society Student Branch
+            </span>
+
+            <p>
+              Manage meeting documentation, maintain organizational
+              records, coordinate official communications, and
+              support student branch activities and events.
+            </p>
+
           </li>
 
           <li>
-            <strong>Web &amp; Technology Pillar Member — MoraSpirit</strong>
-            <br>
-            Contributed to technology-related activities and digital
-            initiatives within the university community.
+
+            <strong>Editorial Head</strong>
+
+            <span class="organization">
+              IEEE Computer Society Student Branch
+            </span>
+
+            <p>
+              Lead editorial activities, coordinate content
+              development, and contribute to communication
+              for student branch initiatives.
+            </p>
+
           </li>
 
           <li>
-            <strong>Editorial Board Member — Leo Club of University of Moratuwa</strong>
-            <br>
-            Supported content planning, editorial work, and communication
-            activities for club initiatives.
+
+            <strong>Web &amp; Technology Pillar Member</strong>
+
+            <span class="organization">MoraSpirit</span>
+
+            <p>
+              Contribute to web development, technology-related
+              activities, and digital initiatives within the
+              university community.
+            </p>
+
           </li>
 
           <li>
-            <strong>Event Coordinator — Leo Club of University of Moratuwa</strong>
-            <br>
-            Supported event planning, coordination, and execution
-            of university and community activities.
+
+            <strong>Editorial Board Member</strong>
+
+            <span class="organization">
+              Leo Club of University of Moratuwa
+            </span>
+
+            <p>
+              Support content planning, editorial development,
+              and communication activities for club initiatives.
+            </p>
+
           </li>
 
           <li>
-            <strong>Editorial Volunteer — Rotaract Club</strong>
-            <br>
-            Contributed to editorial and content-related activities
-            for club projects and initiatives.
+
+            <strong>Event Coordinator</strong>
+
+            <span class="organization">
+              Leo Club of University of Moratuwa
+            </span>
+
+            <p>
+              Support event planning, team coordination, and
+              execution of university and community activities.
+            </p>
+
           </li>
 
           <li>
-            <strong>Design Committee Lead — CareerX, Enginuity</strong>
-            <br>
-            Contributed to visual communication, design coordination,
-            and branding-related activities.
+
+            <strong>Editorial Volunteer</strong>
+
+            <span class="organization">Rotaract Club</span>
+
+            <p>
+              Contribute to editorial work, content development,
+              and communication for club projects and initiatives.
+            </p>
+
           </li>
+
+          <li>
+
+            <strong>Design Committee Lead</strong>
+
+            <span class="organization">CareerX, Enginuity</span>
+
+            <p>
+              Contribute to design coordination, visual
+              communication, branding, and design-related
+              activities for event initiatives.
+            </p>
+
+          </li>
+
         </ul>
-      </div>
+
+        <!-- ===================================
+             CALL TO ACTION
+        ==================================== -->
+
+        <div class="cta">
+
+          <h2>Interested in working together?</h2>
+
+          <p>
+            I am open to internship opportunities in Software
+            Engineering, DevOps, Site Reliability Engineering,
+            and Data Engineering, where I can contribute,
+            collaborate, and grow as an engineering professional.
+          </p>
+
+          <div class="ctaActions">
+
+            <a class="primaryBtn" href="projects.html">
+              View My Projects
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="secondaryBtn" href="contact.html">
+              Get in Touch
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- =====================================
+           SIDEBAR
+      ====================================== -->
 
       <aside class="side">
+
+        <!-- Profile Photo -->
+
         <div class="photo">
-          <img class="avatar" src="./images/about-photo.jpg" alt="Sajini Tharushika">
+
+          <img
+            class="avatar"
+            src="./images/about-photo.jpg"
+            alt="Sajini Tharushika"
+            width="220"
+            height="220"
+          >
+
+          <h2 class="photoName">Sajini Tharushika</h2>
+
           <div class="cap">
-            BSc (Hons) Information Technology
+            BSc (Hons) in Information Technology
             <br>
             University of Moratuwa · Sri Lanka
           </div>
+
+          <div class="socialLinks">
+
+            <a
+              href="https://github.com/Sajini3655"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 19c-4.3 1.4-4.3-2.4-6-3m12 6v-3.8a3.3 3.3 0 0 0-.9-2.5c3-.3 6.1-1.5 6.1-6.8A5.3 5.3 0 0 0 18.8 5a5 5 0 0 0-.1-3.7s-1.1-.4-3.8 1.4a13.2 13.2 0 0 0-6.9 0C5.3.9 4.2 1.3 4.2 1.3A5 5 0 0 0 4.1 5 5.3 5.3 0 0 0 2.7 9c0 5.3 3.1 6.5 6.1 6.8A3.3 3.3 0 0 0 8 18.3V22"></path>
+              </svg>
+
+              GitHub
+
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/sajini-tharushika-15990234b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="8" width="4" height="13"></rect>
+                <circle cx="5" cy="4" r="2"></circle>
+                <path d="M11 21V8h4v2a4 4 0 0 1 7 3v8h-4v-7a1.5 1.5 0 0 0-3 0v7z"></path>
+              </svg>
+
+              LinkedIn
+
+            </a>
+
+            <a
+              href="mailto:sajinitharushika3655@gmail.com"
+              aria-label="Send an email"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <path d="m2 6 10 7L22 6"></path>
+              </svg>
+
+              Email
+
+            </a>
+
+          </div>
+
         </div>
 
+        <!-- Quick Facts -->
+
         <div class="facts">
-          <p class="factsTitle">Quick facts</p>
+
+          <h2 class="factsTitle">Quick Facts</h2>
 
           <div class="factGrid">
+
             <div class="fact">
               <strong>Degree</strong>
-              <span>BSc (Hons) IT</span>
+              <span>BSc (Hons) Information Technology</span>
             </div>
 
             <div class="fact">
@@ -866,8 +1616,38 @@
             </div>
 
             <div class="fact">
+              <strong>Current Year</strong>
+              <span>Third Year</span>
+            </div>
+
+            <div class="fact">
+              <strong>Current GPA</strong>
+              <span>3.4</span>
+            </div>
+
+            <div class="fact">
+              <strong>Graduation</strong>
+              <span>Expected 2027</span>
+            </div>
+
+            <div class="fact">
+              <strong>School</strong>
+              <span>Sujatha Vidyalaya, Matara</span>
+            </div>
+
+            <div class="fact">
+              <strong>A/L Stream</strong>
+              <span>Mathematics</span>
+            </div>
+
+            <div class="fact">
               <strong>A/L Results</strong>
               <span>2A + 1B</span>
+            </div>
+
+            <div class="fact">
+              <strong>Z-Score</strong>
+              <span>1.87</span>
             </div>
 
             <div class="fact">
@@ -876,40 +1656,197 @@
             </div>
 
             <div class="fact">
-              <strong>Interests</strong>
-              <span>Software Engineering · AI/ML</span>
+              <strong>Location</strong>
+              <span>Sri Lanka</span>
             </div>
+
           </div>
+
         </div>
+
+        <!-- ===================================
+             CORE TECHNOLOGIES
+        ==================================== -->
+
+        <div class="focusPanel">
+
+          <h2 class="factsTitle">Core Technologies</h2>
+
+          <div class="focusGroup">
+
+            <h3>Programming</h3>
+
+            <div class="chips">
+              <span class="chip">Java</span>
+              <span class="chip">Python</span>
+              <span class="chip">Go</span>
+              <span class="chip">SQL</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">C++</span>
+            </div>
+
+          </div>
+
+          <div class="focusGroup">
+
+            <h3>Software Engineering</h3>
+
+            <div class="chips">
+              <span class="chip">Spring Boot</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">React</span>
+              <span class="chip">Next.js</span>
+              <span class="chip">REST APIs</span>
+              <span class="chip">WSO2 API Manager</span>
+            </div>
+
+          </div>
+
+          <div class="focusGroup">
+
+            <h3>DevOps &amp; Cloud</h3>
+
+            <div class="chips">
+              <span class="chip">Docker</span>
+              <span class="chip">Kubernetes</span>
+              <span class="chip">GitHub Actions</span>
+              <span class="chip">CI/CD</span>
+              <span class="chip">Prometheus</span>
+              <span class="chip">Grafana</span>
+              <span class="chip">AWS Fundamentals</span>
+            </div>
+
+          </div>
+
+          <div class="focusGroup">
+
+            <h3>Data Engineering</h3>
+
+            <div class="chips">
+              <span class="chip">Apache Airflow</span>
+              <span class="chip">Apache Spark</span>
+              <span class="chip">PySpark</span>
+              <span class="chip">dbt</span>
+              <span class="chip">Pandas</span>
+              <span class="chip">Parquet</span>
+              <span class="chip">ETL/ELT</span>
+              <span class="chip">Data Warehousing</span>
+            </div>
+
+          </div>
+
+          <div class="focusGroup">
+
+            <h3>Databases &amp; Messaging</h3>
+
+            <div class="chips">
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip">Redis</span>
+              <span class="chip">RabbitMQ</span>
+            </div>
+
+          </div>
+
+          <div class="focusGroup">
+
+            <h3>Testing &amp; Quality</h3>
+
+            <div class="chips">
+              <span class="chip">JUnit 5</span>
+              <span class="chip">Testcontainers</span>
+              <span class="chip">Vitest</span>
+              <span class="chip">Playwright</span>
+              <span class="chip">Git</span>
+              <span class="chip">Maven</span>
+            </div>
+
+          </div>
+
+          <div class="focusGroup">
+
+            <h3>BI &amp; Cloud Data — Foundational</h3>
+
+            <div class="chips">
+              <span class="chip">Power BI</span>
+              <span class="chip">DAX</span>
+              <span class="chip">Power Query</span>
+              <span class="chip">Microsoft Fabric</span>
+              <span class="chip">Azure Synapse Analytics</span>
+              <span class="chip">Azure Data Lake Storage</span>
+            </div>
+
+          </div>
+
+          <a class="skillsLink" href="skills.html">
+            View all technical skills →
+          </a>
+
+        </div>
+
       </aside>
+
     </div>
+
   </main>
 
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+
   <footer>
+
     <div class="footerWrap">
+
       <div>
-        © <span id="yr"></span> Sajini Tharushika · Built with HTML, CSS &amp; JavaScript
+        © <span id="yr"></span> Sajini Tharushika
+        · Built with HTML, CSS &amp; JavaScript
       </div>
 
       <div class="footerLinks">
+
         <a href="projects.html">Projects</a>
+
         <a href="contact.html">Contact</a>
-        <a href="https://www.linkedin.com/in/sajini-tharushika-15990234/"
-          target="_blank" rel="noreferrer">LinkedIn</a>
+
+        <a
+          href="https://github.com/Sajini3655"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/sajini-tharushika-15990234b/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+
       </div>
+
     </div>
+
   </footer>
 
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================== -->
+
   <script>
+
     const yearElement = document.getElementById("yr");
 
     if (yearElement) {
       yearElement.textContent = new Date().getFullYear();
     }
-  </script>
 
-  <script>
     (function () {
+
       const menuBtn = document.getElementById("menuBtn");
       const closeBtn = document.getElementById("closeBtn");
       const drawer = document.getElementById("drawer");
@@ -920,7 +1857,14 @@
       }
 
       const links = drawer.querySelectorAll("a[data-nav]");
-      const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+      const main = document.querySelector("main");
+      const header = document.querySelector("header");
+      const footer = document.querySelector("footer");
+
+      const path = (
+        location.pathname.split("/").pop() || "index.html"
+      ).toLowerCase();
+
       const key =
         path.includes("about") ? "about" :
         path.includes("skills") ? "skills" :
@@ -929,37 +1873,152 @@
         "index";
 
       links.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("data-nav") === key);
+
+        const active = link.getAttribute("data-nav") === key;
+
+        link.classList.toggle("active", active);
+
+        if (active) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+
       });
 
+      let previousOverflow = "";
+
       function openMenu() {
+
+        if (drawer.classList.contains("open")) {
+          return;
+        }
+
+        previousOverflow = document.body.style.overflow;
+
+        drawer.inert = false;
+
         drawer.classList.add("open");
         back.classList.add("open");
+
+        drawer.setAttribute("aria-hidden", "false");
         menuBtn.setAttribute("aria-expanded", "true");
+
         document.body.style.overflow = "hidden";
+
+        closeBtn.focus();
+
+        if (main) main.inert = true;
+        if (header) header.inert = true;
+        if (footer) footer.inert = true;
+
       }
 
-      function closeMenu() {
+      function closeMenu(restoreFocus = true) {
+
+        if (!drawer.classList.contains("open")) {
+          return;
+        }
+
+        if (main) main.inert = false;
+        if (header) header.inert = false;
+        if (footer) footer.inert = false;
+
+        if (restoreFocus) {
+          menuBtn.focus();
+        } else if (drawer.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+
         drawer.classList.remove("open");
         back.classList.remove("open");
+
+        drawer.setAttribute("aria-hidden", "true");
         menuBtn.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
+
+        drawer.inert = true;
+
+        document.body.style.overflow = previousOverflow;
+
       }
 
       menuBtn.addEventListener("click", openMenu);
-      closeBtn.addEventListener("click", closeMenu);
-      back.addEventListener("click", closeMenu);
+
+      closeBtn.addEventListener("click", () => {
+        closeMenu();
+      });
+
+      back.addEventListener("click", () => {
+        closeMenu();
+      });
 
       window.addEventListener("keydown", (event) => {
+
+        if (!drawer.classList.contains("open")) {
+          return;
+        }
+
         if (event.key === "Escape") {
           closeMenu();
+          return;
         }
+
+        if (event.key === "Tab") {
+
+          const focusable = drawer.querySelectorAll(
+            "button:not([disabled]), a[href]"
+          );
+
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (!first || !last) {
+            return;
+          }
+
+          if (
+            event.shiftKey &&
+            document.activeElement === first
+          ) {
+            event.preventDefault();
+            last.focus();
+          }
+
+          else if (
+            !event.shiftKey &&
+            document.activeElement === last
+          ) {
+            event.preventDefault();
+            first.focus();
+          }
+
+        }
+
       });
 
       links.forEach((link) => {
-        link.addEventListener("click", closeMenu);
+
+        link.addEventListener("click", () => {
+          closeMenu(false);
+        });
+
       });
+
+      const desktopMedia = window.matchMedia(
+        "(min-width: 981px)"
+      );
+
+      desktopMedia.addEventListener("change", (event) => {
+
+        if (event.matches) {
+          closeMenu(false);
+        }
+
+      });
+
     })();
+
   </script>
+
 </body>
 </html>
