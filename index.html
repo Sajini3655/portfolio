@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Sajini Tharushika — Software Engineering Portfolio</title>
+  <title>Sajini Tharushika — Engineering Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -514,6 +515,7 @@
       position: absolute;
       top: 16px;
       right: 16px;
+      max-width: calc(100% - 32px);
       padding: 9px 12px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,.14);
@@ -560,7 +562,7 @@
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(4,1fr);
+      grid-template-columns: repeat(5,1fr);
       gap: 16px;
     }
 
@@ -635,7 +637,7 @@
 
     .projGrid {
       display: grid;
-      grid-template-columns: repeat(3,1fr);
+      grid-template-columns: repeat(4,1fr);
       gap: 16px;
     }
 
@@ -678,6 +680,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .projTop strong {
@@ -951,14 +954,15 @@
         <p class="lead">
           I’m an Information Technology undergraduate at the
           University of Moratuwa interested in software
-          engineering, DevOps, and AI/ML. My projects span
-          full-stack web development, distributed backend
-          systems, and AI integration. I’m interested in
+          engineering, DevOps, Data Engineering, and AI/ML.
+          My projects span full-stack web development,
+          distributed backend systems, automated data
+          pipelines, and AI integration. I’m interested in
           how automation and monitoring help teams deploy
           software reliably.
         </p>
 
-        <!-- UPDATED: TWO CV BUTTONS -->
+        <!-- CV BUTTONS -->
 
         <div class="actions">
           <a
@@ -988,6 +992,15 @@
 
           <a
             class="btn"
+            href="Sajini_Data_Engineering_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Data Engineering CV
+          </a>
+
+          <a
+            class="btn"
             href="contact.html"
           >
             Get in touch
@@ -997,7 +1010,7 @@
 
       <aside class="profile">
         <div class="badge">
-          Software Engineering · DevOps · AI/ML
+          Software Engineering · DevOps · Data Engineering · AI/ML
         </div>
 
         <img
@@ -1021,8 +1034,9 @@
 
         <p>
           Full-stack applications, distributed backend
-          services, and practical AI features, with an
-          interest in how software is delivered and monitored.
+          services, automated data pipelines, and practical
+          AI features, with an interest in how software
+          is delivered and monitored.
         </p>
       </div>
 
@@ -1066,6 +1080,16 @@
             containerization, delivery, and monitoring.
           </p>
         </div>
+
+        <div class="card" data-reveal>
+          <h3>Data Engineering</h3>
+
+          <p>
+            Developing automated ETL pipelines, data
+            warehouses, and data-quality workflows using
+            Python, SQL, Apache Airflow, PySpark, and dbt.
+          </p>
+        </div>
       </div>
 
       <div class="chips">
@@ -1084,6 +1108,13 @@
         <span class="chip">GitHub Actions</span>
         <span class="chip">Prometheus</span>
         <span class="chip">Grafana</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Apache Airflow</span>
+        <span class="chip">Apache Spark</span>
+        <span class="chip">PySpark</span>
+        <span class="chip">dbt</span>
+        <span class="chip">Pandas</span>
+        <span class="chip">ETL/ELT</span>
       </div>
     </div>
   </section>
@@ -1128,8 +1159,8 @@
 
           <p>
             Distributed backend systems, deployment
-            automation, cloud infrastructure, and
-            practical applications of AI/ML.
+            automation, cloud infrastructure, data
+            engineering, and practical applications of AI/ML.
           </p>
         </div>
       </div>
@@ -1145,7 +1176,8 @@
 
         <p>
           Selected projects spanning AI integration,
-          backend reliability, and browser-based simulation.
+          backend reliability, data engineering,
+          and browser-based simulation.
         </p>
       </div>
 
@@ -1183,6 +1215,27 @@
               and idempotency. The project uses Docker,
               Kubernetes, GitHub Actions, Prometheus,
               and Grafana.
+            </p>
+
+            <a class="projLink" href="projects.html">
+              See details →
+            </a>
+          </div>
+        </div>
+
+        <div class="proj" data-reveal>
+          <div class="projTop">
+            <strong>DataFlow360</strong>
+            <span class="projTag">Data Engineering</span>
+          </div>
+
+          <div class="projBody">
+            <p>
+              Enterprise data engineering platform featuring
+              automated ETL pipelines, Apache Airflow
+              orchestration, PostgreSQL data warehousing,
+              medallion architecture, PySpark, dbt,
+              and data-quality monitoring.
             </p>
 
             <a class="projLink" href="projects.html">
@@ -1326,6 +1379,7 @@
         "Information Technology Undergraduate",
         "Software Engineering",
         "DevOps & Observability",
+        "Data Engineering",
         "AI/ML & AI Integration"
       ];
 
